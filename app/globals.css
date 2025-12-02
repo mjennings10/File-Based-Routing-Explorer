@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Global Styles for File-Based Routing Explorer
+
+  This file contains base styles that apply to the entire application.
+  In Next.js App Router, you import this in your root layout.
+*/
+
+body {
+  @apply bg-gray-50 text-gray-900;
+}
+
+/* Simple utility classes for our demo */
+.page-container {
+  @apply max-w-4xl mx-auto p-6;
+}
+
+.page-title {
+  @apply text-3xl font-bold mb-4;
+}
+
+.page-description {
+  @apply text-gray-600 mb-6;
+}
+
+.code-block {
+  @apply bg-gray-800 text-green-400 p-4 rounded-lg font-mono text-sm overflow-x-auto;
+}
+
+.info-box {
+  @apply bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6;
+}
+
+.nav-link {
+  @apply text-blue-600 hover:text-blue-800 hover:underline transition-colors;
+}
