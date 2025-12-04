@@ -1,325 +1,468 @@
 # File-Based Routing Explorer - Filming Guide
 
-A complete guide for recording a demo video of the File-Based Routing Explorer project.
+A complete guide for filming and demonstrating the File-Based Routing Explorer project.
+
+---
+
+## Table of Contents
+
+1. [Pre-Recording Setup](#pre-recording-setup)
+2. [Project Overview Script](#project-overview-script)
+3. [Demo Walkthrough](#demo-walkthrough)
+4. [Sample Data Reference](#sample-data-reference)
+5. [Talking Points Per Feature](#talking-points-per-feature)
+6. [Terminal Commands](#terminal-commands)
+7. [Troubleshooting](#troubleshooting)
 
 ---
 
 ## Pre-Recording Setup
 
-### 1. Start the Development Server
+### Environment Preparation
+
 ```bash
-cd file-based-routing-explorer
+# Navigate to project
+cd /home/user/File-Based-Routing-Explorer
+
+# Install dependencies (if needed)
 npm install
+
+# Start development server
 npm run dev
 ```
 
-### 2. Browser Setup
-- Use Chrome or Firefox (clean profile recommended)
-- Set browser window to **1920x1080** or **1280x720**
-- Clear browser history/cache for clean URL bar
-- Consider using a browser extension to show keystrokes
+### Browser Setup
+- Open browser to `http://localhost:3000`
+- Clear browser history/cache for clean demo
+- Set browser zoom to 100% for consistent recording
+- Recommended browser: Chrome or Firefox
 
-### 3. Editor Setup (if showing code)
-- Open VS Code with the project
-- Set font size to **16-18px** for readability
-- Collapse node_modules in sidebar
-- Have `app/` folder expanded
+### IDE/Editor Setup
+- Open project in VS Code or preferred editor
+- Collapse all folders initially
+- Set theme to high-contrast for visibility
+- Font size: 14-16px recommended
 
----
-
-## Recording Script
-
-### Scene 1: Introduction (30 seconds)
-
-**Show:** Home page at `http://localhost:3000`
-
-**Talking Points:**
-- "This is the File-Based Routing Explorer"
-- "A hands-on playground to learn how Next.js App Router works"
-- "Let's explore how folder structure maps directly to URLs"
+### Screen Layout
+- **Split screen recommended:** Browser (left) + File Explorer (right)
+- Resolution: 1920x1080 or higher
 
 ---
 
-### Scene 2: Basic Pages (1-2 minutes)
+## Project Overview Script
 
-**Demo Flow:**
+### Opening Statement (30 seconds)
 
-| Step | Action | URL | What to Say |
-|------|--------|-----|-------------|
-| 1 | Start on Home | `/` | "This is our home page, rendered from `app/page.tsx`" |
-| 2 | Click "About" | `/about` | "Click About - notice the URL changes to `/about`" |
-| 3 | Click "Contact" | `/contact` | "Same pattern - `/contact` comes from the contact folder" |
+> "Welcome to the File-Based Routing Explorer! This is Project 1 in The Apex Room Fundamentals Series.
+>
+> Today we're going to explore one of Next.js's most powerful features: file-based routing. Unlike traditional React apps where you manually configure routes, Next.js uses your folder structure to automatically create routes.
+>
+> Let's see how it works!"
 
-**Key Point to Emphasize:**
-> "In Next.js App Router, the folder name becomes the URL. It's that simple."
+### Key Concepts to Introduce
 
-**Show in Editor (optional):**
+| Concept | One-Liner |
+|---------|-----------|
+| File-Based Routing | "Your folder structure IS your route structure" |
+| page.tsx | "Every page.tsx file becomes a route" |
+| layout.tsx | "Layouts wrap pages and share UI across routes" |
+| Dynamic Routes | "Square brackets capture URL parameters" |
+| Catch-All Routes | "Triple dot syntax captures multiple segments" |
+
+---
+
+## Demo Walkthrough
+
+### Scene 1: Project Structure (2-3 minutes)
+
+**Show:** File explorer / VS Code sidebar
+
+**Talk through the structure:**
+
 ```
 app/
-├── page.tsx        → /
+├── page.tsx           → "This is our home page at /"
+├── layout.tsx         → "Root layout wraps EVERY page"
 ├── about/
-│   └── page.tsx    → /about
-└── contact/
-    └── page.tsx    → /contact
+│   └── page.tsx       → "Creates /about route"
+├── contact/
+│   └── page.tsx       → "Creates /contact route"
+├── dashboard/
+│   ├── layout.tsx     → "Nested layout - sidebar UI"
+│   ├── page.tsx       → "Creates /dashboard route"
+│   ├── profile/
+│   │   └── page.tsx   → "Creates /dashboard/profile"
+│   └── settings/
+│       └── page.tsx   → "Creates /dashboard/settings"
+├── products/
+│   ├── page.tsx       → "Creates /products list"
+│   └── [id]/
+│       └── page.tsx   → "Dynamic! Creates /products/ANY-ID"
+└── docs/
+    ├── page.tsx       → "Creates /docs index"
+    └── [...slug]/
+        └── page.tsx   → "Catch-all! Handles /docs/anything/here"
+```
+
+**Key talking point:**
+> "Notice how the folder names match the URL segments. No router configuration needed - Next.js figures it out from your file structure!"
+
+---
+
+### Scene 2: Basic Pages Demo (2 minutes)
+
+**URLs to visit:**
+1. `http://localhost:3000/` - Home page
+2. `http://localhost:3000/about` - About page
+3. `http://localhost:3000/contact` - Contact page
+
+**Demonstrate:**
+1. Click each link in navigation
+2. Show URL changes in browser
+3. Point out the info boxes explaining the routing concept
+
+**Script:**
+> "Let's start simple. Each of these pages - home, about, contact - has its own folder with a page.tsx file. The folder name becomes the URL."
+
+---
+
+### Scene 3: Nested Layouts Demo (3 minutes)
+
+**URLs to visit:**
+1. `http://localhost:3000/dashboard` - Dashboard home
+2. `http://localhost:3000/dashboard/profile` - Profile (note: sidebar stays!)
+3. `http://localhost:3000/dashboard/settings` - Settings (sidebar still there!)
+
+**Demonstrate:**
+1. Navigate between dashboard pages
+2. **Key visual:** The sidebar STAYS while content changes
+3. Show the layout.tsx file that creates this behavior
+
+**Script:**
+> "Watch the sidebar as I navigate. It doesn't reload! That's because dashboard/layout.tsx wraps all pages inside the dashboard folder. The layout persists across navigation - this is huge for user experience."
+
+**Show code:**
+```typescript
+// app/dashboard/layout.tsx
+export default function DashboardLayout({ children }) {
+  return (
+    <div className="flex">
+      <aside>/* Sidebar that persists */</aside>
+      <main>{children}</main>  {/* Pages render here */}
+    </div>
+  );
+}
 ```
 
 ---
 
-### Scene 3: Nested Routes & Layouts (2-3 minutes)
+### Scene 4: Dynamic Routes Demo (4 minutes)
 
-**Demo Flow:**
+**URLs to demonstrate:**
 
-| Step | Action | URL | What to Say |
-|------|--------|-----|-------------|
-| 1 | Click "Dashboard" | `/dashboard` | "Now let's look at nested routes" |
-| 2 | Point out sidebar | - | "Notice this sidebar - it comes from a layout file" |
-| 3 | Click "Profile" | `/dashboard/profile` | "Click Profile - URL changes but sidebar stays!" |
-| 4 | Click "Settings" | `/dashboard/settings` | "Same with Settings - the layout persists" |
+| URL | Expected Result |
+|-----|-----------------|
+| `/products` | Product list with 4 items |
+| `/products/1` | "Routing Handbook" - $29.99 |
+| `/products/2` | "Next.js Mastery Course" - $49.99 |
+| `/products/3` | "React Fundamentals Guide" - $19.99 |
+| `/products/42` | "The Answer to Everything" - $42.00 |
+| `/products/999` | "Product Not Found" (but route works!) |
+| `/products/hello` | "Product Not Found" (strings work too!) |
 
-**Key Points to Emphasize:**
-> "Layouts wrap all pages in their folder. The sidebar is defined once in `dashboard/layout.tsx` and automatically appears on all dashboard pages."
+**Demonstrate:**
+1. Start at `/products` - show the list
+2. Click on "Routing Handbook" (id: 1)
+3. Point out the captured parameter display
+4. Manually change URL to `/products/42` - show easter egg
+5. Try `/products/999` - show graceful handling
+6. Try `/products/hello` - show strings work
 
-> "This is powerful - you don't repeat UI code, and React preserves state between navigations."
+**Script:**
+> "Dynamic routes use square brackets. The [id] folder captures whatever comes after /products/ and makes it available as a parameter.
+>
+> Try typing ANY value after /products/ - it works! The route handles it, and we decide what to render based on the captured value."
 
-**Show in Editor (optional):**
-```
-app/dashboard/
-├── layout.tsx      → Sidebar (shared)
-├── page.tsx        → /dashboard
-├── profile/
-│   └── page.tsx    → /dashboard/profile
-└── settings/
-    └── page.tsx    → /dashboard/settings
-```
-
----
-
-### Scene 4: Dynamic Routes (2-3 minutes)
-
-**Demo Flow:**
-
-| Step | Action | URL | What to Say |
-|------|--------|-----|-------------|
-| 1 | Click "Products" | `/products` | "Now for dynamic routes - routes with parameters" |
-| 2 | Click first product | `/products/1` | "Click a product - see the URL has `/products/1`" |
-| 3 | Point out info box | - | "The page captures `id = 1` from the URL" |
-| 4 | Go back, click another | `/products/42` | "Different product, same page file handles it" |
-
-**Manual URL Demo:**
-
-| URL to Type | Result | What to Say |
-|-------------|--------|-------------|
-| `/products/999` | "Not Found" state | "Try a product that doesn't exist - route still works!" |
-| `/products/hello` | "Not Found" state | "Even text works - the `[id]` captures ANY value" |
-| `/products/my-cool-product` | "Not Found" state | "You decide how to handle it in your code" |
-
-**Key Point to Emphasize:**
-> "The `[id]` folder with brackets creates a dynamic segment. One file handles infinite possible URLs."
-
-**Show in Editor (optional):**
-```
-app/products/
-├── page.tsx        → /products (list)
-└── [id]/
-    └── page.tsx    → /products/1, /products/42, /products/anything
+**Show code:**
+```typescript
+// app/products/[id]/page.tsx
+export default async function ProductDetailPage({ params }) {
+  const { id } = await params;  // "1", "42", "hello", etc.
+  const product = products[id]; // Look up in our data
+  // Render product or "not found" message
+}
 ```
 
 ---
 
-### Scene 5: Catch-All Routes (2-3 minutes)
+### Scene 5: Catch-All Routes Demo (4 minutes)
 
-**Demo Flow:**
+**URLs to demonstrate:**
 
-| Step | Action | URL | What to Say |
-|------|--------|-----|-------------|
-| 1 | Click "Docs" | `/docs` | "Catch-all routes are even more flexible" |
-| 2 | Click "Getting Started" | `/docs/getting-started` | "One segment captured" |
-| 3 | Click "Installation" | `/docs/getting-started/installation` | "Two segments captured!" |
-| 4 | Click "Deep Nesting" | `/docs/advanced/nested/deep/example` | "Four segments - all from one file!" |
+| URL | Captured slug[] |
+|-----|-----------------|
+| `/docs` | Docs index page |
+| `/docs/getting-started` | `["getting-started"]` |
+| `/docs/routing/pages` | `["routing", "pages"]` |
+| `/docs/advanced/catch-all` | `["advanced", "catch-all"]` |
+| `/docs/a/b/c/d/e/f` | `["a", "b", "c", "d", "e", "f"]` |
+| `/docs/anything/you/can/imagine` | `["anything", "you", "can", "imagine"]` |
 
-**Manual URL Demo:**
+**Demonstrate:**
+1. Start at `/docs` - show the index
+2. Click "Introduction" link - show breadcrumb navigation
+3. Navigate to `/docs/routing/pages` - show multi-segment capture
+4. **Live typing:** Change URL to `/docs/anything/you/want`
+5. Point out the slug array visualization
 
-| URL to Type | Captured Slug | What to Say |
-|-------------|---------------|-------------|
-| `/docs/anything` | `["anything"]` | "Any single segment works" |
-| `/docs/a/b/c` | `["a", "b", "c"]` | "Multiple segments become an array" |
-| `/docs/guide/react/hooks/usestate/examples` | `["guide", "react", "hooks", "usestate", "examples"]` | "As deep as you want!" |
+**Script:**
+> "Catch-all routes use three dots: [...slug]. This captures EVERYTHING after /docs/ as an array. Watch the slug parameter as I add more segments to the URL.
+>
+> This is perfect for documentation sites, file browsers, or any nested content structure where you don't know the depth ahead of time."
 
-**Key Point to Emphasize:**
-> "The `[...slug]` with three dots catches ANY number of segments. Perfect for documentation sites, file browsers, or flexible content systems."
-
-**Show in Editor (optional):**
-```
-app/docs/
-├── page.tsx           → /docs
-└── [...slug]/
-    └── page.tsx       → /docs/*, /docs/*/*, /docs/*/*/*, etc.
-```
-
----
-
-### Scene 6: Routes Map Page (1 minute)
-
-**Demo Flow:**
-
-| Step | Action | URL | What to Say |
-|------|--------|-----|-------------|
-| 1 | Click "Routes Map" | `/routes` | "This page shows everything at a glance" |
-| 2 | Scroll through table | - | "Every route, its file location, and a link to try it" |
-| 3 | Point out folder structure | - | "The folder structure diagram shows the full picture" |
-
-**Key Point to Emphasize:**
-> "When learning routing, having a map like this helps you see the patterns."
-
----
-
-### Scene 7: Navigation Component (1 minute)
-
-**Demo Flow:**
-
-| Step | Action | What to Say |
-|------|--------|-------------|
-| 1 | Click between pages quickly | "Notice how fast navigation is - no full page reload" |
-| 2 | Point out active state | "The nav highlights the current section" |
-| 3 | Watch network tab (optional) | "Next.js prefetches linked pages for instant navigation" |
-
-**Key Point to Emphasize:**
-> "The `<Link>` component gives you SPA-like speed with the simplicity of regular links."
-
----
-
-### Scene 8: Wrap-Up (30 seconds)
-
-**Show:** Home page or Routes Map
-
-**Talking Points:**
-- "That's file-based routing in Next.js App Router"
-- "Folders become URLs, layouts wrap pages, brackets create dynamic segments"
-- "Clone this repo and experiment yourself!"
-
----
-
-## Quick Reference: All Demo URLs
-
-### Basic Pages
-```
-http://localhost:3000/
-http://localhost:3000/about
-http://localhost:3000/contact
-http://localhost:3000/routes
-```
-
-### Nested Routes (with Layout)
-```
-http://localhost:3000/dashboard
-http://localhost:3000/dashboard/profile
-http://localhost:3000/dashboard/settings
-```
-
-### Dynamic Routes
-```
-http://localhost:3000/products
-http://localhost:3000/products/1
-http://localhost:3000/products/2
-http://localhost:3000/products/3
-http://localhost:3000/products/42
-http://localhost:3000/products/999
-http://localhost:3000/products/hello
-http://localhost:3000/products/my-awesome-product
-```
-
-### Catch-All Routes
-```
-http://localhost:3000/docs
-http://localhost:3000/docs/getting-started
-http://localhost:3000/docs/getting-started/installation
-http://localhost:3000/docs/getting-started/quick-start
-http://localhost:3000/docs/routing
-http://localhost:3000/docs/routing/pages
-http://localhost:3000/docs/routing/layouts
-http://localhost:3000/docs/routing/dynamic-routes
-http://localhost:3000/docs/advanced/catch-all
-http://localhost:3000/docs/advanced/nested/deep/example
-http://localhost:3000/docs/any/path/you/want/to/try
-http://localhost:3000/docs/a/b/c/d/e/f/g
+**Show code:**
+```typescript
+// app/docs/[...slug]/page.tsx
+export default async function DocPage({ params }) {
+  const { slug } = await params;
+  // slug = ["getting-started", "installation"]
+  // Use this to build breadcrumbs, fetch content, etc.
+}
 ```
 
 ---
 
-## Demo Data Reference
+### Scene 6: Route Map Overview (1 minute)
 
-### Products (defined in code)
+**URL:** `http://localhost:3000/routes`
 
-| ID | Name | Price | URL |
-|----|------|-------|-----|
-| 1 | Routing Handbook | $29.99 | `/products/1` |
-| 2 | Next.js Mastery Course | $49.99 | `/products/2` |
-| 3 | React Fundamentals Guide | $19.99 | `/products/3` |
-| 42 | The Answer to Everything | $42.00 | `/products/42` |
+**Demonstrate:**
+- Show the complete route table
+- Point out the structure visualization
 
-### Documentation Sections (defined in code)
-
-**Getting Started**
-- `/docs/getting-started` - Introduction
-- `/docs/getting-started/installation` - Installation
-- `/docs/getting-started/quick-start` - Quick Start
-
-**Routing**
-- `/docs/routing` - Overview
-- `/docs/routing/pages` - Pages
-- `/docs/routing/layouts` - Layouts
-- `/docs/routing/dynamic-routes` - Dynamic Routes
-
-**Advanced**
-- `/docs/advanced/catch-all` - Catch-All Routes
-- `/docs/advanced/nested/deep/example` - Deep Nesting Example
+**Script:**
+> "If you ever get lost, the Routes Map page shows every route in our app, the file that creates it, and what routing concept it demonstrates."
 
 ---
 
-## Routing Concepts Cheat Sheet
+## Sample Data Reference
 
-| Concept | Folder Syntax | Example URL | Use Case |
-|---------|---------------|-------------|----------|
-| Basic Page | `folder/page.tsx` | `/about` | Static pages |
-| Nested Route | `parent/child/page.tsx` | `/dashboard/settings` | Hierarchical content |
-| Layout | `folder/layout.tsx` | Wraps all children | Shared UI (nav, sidebar) |
-| Dynamic Route | `[param]/page.tsx` | `/products/123` | Single variable segment |
-| Catch-All | `[...param]/page.tsx` | `/docs/a/b/c` | Multiple variable segments |
+### Products Data
+
+```typescript
+const products = {
+  "1": {
+    name: "Routing Handbook",
+    price: 29.99,
+    description: "Master file-based routing"
+  },
+  "2": {
+    name: "Next.js Mastery Course",
+    price: 49.99,
+    description: "Complete Next.js guide"
+  },
+  "3": {
+    name: "React Fundamentals Guide",
+    price: 19.99,
+    description: "Learn React basics"
+  },
+  "42": {
+    name: "The Answer to Everything",
+    price: 42.00,
+    description: "The ultimate answer"
+  }
+};
+```
+
+### Documentation Structure
+
+```typescript
+const docSections = [
+  {
+    title: "Getting Started",
+    links: [
+      { href: "/docs/getting-started", label: "Introduction" },
+      { href: "/docs/getting-started/installation", label: "Installation" },
+      { href: "/docs/getting-started/quick-start", label: "Quick Start" }
+    ]
+  },
+  {
+    title: "Routing",
+    links: [
+      { href: "/docs/routing", label: "Overview" },
+      { href: "/docs/routing/pages", label: "Pages" },
+      { href: "/docs/routing/layouts", label: "Layouts" },
+      { href: "/docs/routing/dynamic-routes", label: "Dynamic Routes" }
+    ]
+  },
+  {
+    title: "Advanced",
+    links: [
+      { href: "/docs/advanced/catch-all", label: "Catch-All Routes" },
+      { href: "/docs/advanced/nested/deep/example", label: "Deep Nesting Example" }
+    ]
+  }
+];
+```
+
+### Test URLs for Dynamic Routes
+
+| Category | URLs to Try |
+|----------|-------------|
+| **Valid Products** | `/products/1`, `/products/2`, `/products/3`, `/products/42` |
+| **Invalid Products** | `/products/999`, `/products/abc`, `/products/test` |
+| **Edge Cases** | `/products/0`, `/products/-1`, `/products/hello-world` |
+| **Catch-All Simple** | `/docs/intro`, `/docs/guide` |
+| **Catch-All Nested** | `/docs/a/b`, `/docs/x/y/z`, `/docs/one/two/three/four` |
+| **Catch-All Creative** | `/docs/anything/you/want/goes/here` |
 
 ---
 
-## Suggested B-Roll Shots
+## Talking Points Per Feature
 
-1. **Code Editor** - Show the `app/` folder structure
-2. **Terminal** - Running `npm run dev`
-3. **Browser DevTools** - Network tab showing prefetch
-4. **Side-by-side** - Code file next to rendered page
-5. **URL Bar Close-up** - Changing URLs as you navigate
+### 1. File-Based Routing Basics
+
+**Key points:**
+- No `react-router` or route configuration files needed
+- Folder structure = URL structure
+- `page.tsx` is the magic file name
+- Colocation: components, styles, tests can live alongside pages
+
+**Analogy:**
+> "Think of it like folders on your computer. Just like you navigate to Documents/Projects/MyApp, users navigate to /documents/projects/myapp"
+
+### 2. Layouts
+
+**Key points:**
+- `layout.tsx` wraps child pages
+- Perfect for shared UI (navigation, sidebars, footers)
+- Layouts persist across navigation - no re-render!
+- Can be nested at any level
+
+**Analogy:**
+> "A layout is like a picture frame. The frame stays the same, but you can swap out the picture inside."
+
+### 3. Dynamic Routes
+
+**Key points:**
+- Square brackets `[param]` capture single segments
+- Parameter available via `params` prop
+- Works with any string value
+- One file handles infinite possible URLs
+
+**Analogy:**
+> "It's like a mail slot. The slot stays the same shape, but any letter can pass through. The slot doesn't care what's in the letter."
+
+### 4. Catch-All Routes
+
+**Key points:**
+- `[...slug]` captures multiple segments as array
+- Handles unknown depth of nesting
+- Perfect for docs, blogs, file browsers
+- Breadcrumbs become trivial to implement
+
+**Analogy:**
+> "If dynamic routes are a mail slot, catch-all routes are a delivery truck. They'll take any package, no matter how many boxes are stacked together."
+
+---
+
+## Terminal Commands
+
+### Starting the Project
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server (default port 3000)
+npm run dev
+
+# Start on different port
+PORT=3001 npm run dev
+
+# Production build
+npm run build && npm start
+```
+
+### Useful During Filming
+
+```bash
+# Show file structure
+tree app/ -I 'node_modules'
+
+# Quick file contents preview
+cat app/products/[id]/page.tsx
+
+# Check what port server is on
+lsof -i :3000
+```
 
 ---
 
 ## Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| Port 3000 in use | Run `npm run dev -- -p 3001` |
-| Styles not loading | Restart dev server |
-| Changes not showing | Hard refresh (Cmd+Shift+R) |
-| TypeScript errors | Run `npm install` again |
+### Common Issues
+
+| Problem | Solution |
+|---------|----------|
+| Port 3000 in use | Run `PORT=3001 npm run dev` or kill existing process |
+| Changes not showing | Hard refresh (Cmd+Shift+R / Ctrl+Shift+R) |
+| Build errors | Delete `.next` folder and restart: `rm -rf .next && npm run dev` |
+| TypeScript errors | Check that all `params` are awaited (Next.js 15+ requirement) |
+
+### Pre-Recording Checklist
+
+- [ ] `npm install` completed successfully
+- [ ] Dev server running on `http://localhost:3000`
+- [ ] All 6 navigation links working
+- [ ] Products page showing 4 items
+- [ ] Dashboard sidebar persisting across navigation
+- [ ] Catch-all routes generating breadcrumbs
+- [ ] Browser cache cleared
+- [ ] Editor/IDE open with project
+- [ ] Screen recording software ready
 
 ---
 
-## Recording Checklist
+## Closing Statement
 
-- [ ] Dev server running
-- [ ] Browser at correct resolution
-- [ ] URL bar visible
-- [ ] No personal bookmarks visible
-- [ ] Notifications silenced
-- [ ] Script printed/nearby
-- [ ] Demo URLs list ready
-- [ ] Editor open (if showing code)
+> "And that's file-based routing in Next.js! Remember:
+>
+> 1. **Folders become routes** - just create a folder
+> 2. **page.tsx makes it visitable** - the magic file
+> 3. **layout.tsx shares UI** - no more prop drilling for navbars
+> 4. **[brackets] capture params** - infinite routes from one file
+> 5. **[...spread] catches all** - handle any depth of nesting
+>
+> The best way to learn is to experiment. Clone this repo, add new pages, break things, and see what happens. Happy routing!"
 
 ---
 
-*Good luck with your recording!*
+## Quick Reference Card
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    NEXT.JS ROUTING CHEATSHEET                   │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  BASIC ROUTE                                                    │
+│  app/about/page.tsx        →  /about                           │
+│                                                                 │
+│  NESTED ROUTE                                                   │
+│  app/blog/posts/page.tsx   →  /blog/posts                      │
+│                                                                 │
+│  DYNAMIC ROUTE                                                  │
+│  app/users/[id]/page.tsx   →  /users/123, /users/abc           │
+│                                                                 │
+│  CATCH-ALL ROUTE                                                │
+│  app/docs/[...slug]/page.tsx → /docs/a, /docs/a/b/c            │
+│                                                                 │
+│  LAYOUT (shared UI)                                             │
+│  app/dashboard/layout.tsx  →  wraps all /dashboard/* pages     │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+*File-Based Routing Explorer - The Apex Room Fundamentals Series*
