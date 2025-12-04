@@ -208,7 +208,7 @@ This project is designed to support the following Campus modules:
 
 ## Contributing
 
-This is an educational project. If you find errors or have suggestions for improving the learning experience, please open an issue!
+This is an educational project! Become a sponsor for the premium version.
 
 ## License
 
