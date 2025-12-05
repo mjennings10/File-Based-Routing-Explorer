@@ -212,7 +212,7 @@ This is an educational project! Become a sponsor for the premium version.
 
 ## License
 
-MIT License - Feel free to use this for learning and teaching.
+MIT License - Feel free to use this for learning.
 
 ---
 
